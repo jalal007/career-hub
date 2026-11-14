@@ -1,101 +1,153 @@
-import Image from "next/image";
+import Link from "next/link";
+import JobCard from "./components/jobs/JobCard";
+import JobFilters from "./components/jobs/JobFilters";
 
-export default function Home() {
+import { filterJobs, sortJobs } from "./lib/jobs";
+
+function formatSalary(job) {
+  const formatter = new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: job.currency,
+    notation: "compact",
+    maximumFractionDigits: 0,
+  });
+
+  return `${formatter.format(job.salaryMin)} – ${formatter.format(
+    job.salaryMax,
+  )}`;
+}
+
+function formatDate(date) {
+  return new Date(`${date}T00:00:00`).toLocaleDateString("en-US", {
+    month: "short",
+    day: "2-digit",
+    year: "numeric",
+  });
+}
+
+function normalizeParam(value) {
+  if (!value) return [];
+  return Array.isArray(value) ? value : [value];
+}
+
+export default function HomePage({ searchParams }) {
+  const search = searchParams?.search || "";
+  const location = searchParams?.location || "";
+  const sort = searchParams?.sort || "newest";
+
+  const selectedCategories = normalizeParam(searchParams?.category);
+  const selectedJobTypes = normalizeParam(searchParams?.jobType);
+  const selectedExperiences = normalizeParam(searchParams?.experience);
+
+  const filteredJobs = filterJobs({
+    search,
+    location,
+    category: selectedCategories,
+    jobType: selectedJobTypes,
+    experience: selectedExperiences,
+  });
+
+  const sortedJobs = sortJobs(filteredJobs, sort);
+
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.js
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <main className="min-h-screen bg-slate-50 px-4 py-8 md:px-7">
+      <div className="mx-auto max-w-[1320px]">
+        <section className="rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs">
+          <div className="flex items-center gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-100 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
+              ✦ Verified Opportunities
+            </span>
+          </div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <h1 className="mt-3 text-2xl font-extrabold tracking-tight text-slate-900 md:text-3xl">
+            Find your dream job here!
+          </h1>
+
+          <p className="mt-1.5 text-sm leading-6 text-slate-500">
+            Explore our newest curated job opportunities to discover and apply
+            for top positions.
+          </p>
+
+          <form
+            action="/"
+            method="GET"
+            className="mt-6 flex flex-col gap-3 md:flex-row"
           >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+            <div className="grid min-w-0 flex-1 gap-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-50/50 transition focus-within:border-emerald-500 focus-within:bg-white md:grid-cols-2">
+              <label className="flex cursor-text items-center gap-3 border-slate-200/80 px-3.5 py-1 md:border-r">
+                <span className="text-xl text-slate-400">⌕</span>
+                <input
+                  type="text"
+                  name="search"
+                  defaultValue={search}
+                  placeholder="Search job title or company name..."
+                  aria-label="Job title or company"
+                  className="w-full min-w-0 bg-transparent py-2.5 text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
+                />
+              </label>
+
+              <label className="flex cursor-text items-center gap-3 px-3.5 py-1">
+                <span className="text-lg text-slate-400">⌖</span>
+                <input
+                  type="text"
+                  name="location"
+                  defaultValue={location}
+                  placeholder="Location, country or city..."
+                  aria-label="Country or city"
+                  className="w-full min-w-0 bg-transparent py-2.5 text-sm font-medium text-slate-800 outline-none placeholder:text-slate-400"
+                />
+              </label>
+            </div>
+
+            <input type="hidden" name="sort" value={sort} />
+
+            <button
+              type="submit"
+              className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-600 px-7 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700"
+            >
+              Search
+            </button>
+          </form>
+        </section>
+
+        <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
+          <JobFilters
+            selectedCategories={selectedCategories}
+            selectedJobTypes={selectedJobTypes}
+            selectedExperiences={selectedExperiences}
+            search={search}
+            location={location}
+            sort={sort}
+          />
+
+          <section>
+            {sortedJobs.length > 0 ? (
+              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-2">
+                {sortedJobs.map((job) => (
+                  <JobCard key={job.id} job={job} />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
+                <h3 className="text-lg font-bold text-slate-900">
+                  No jobs found
+                </h3>
+
+                <p className="mt-2 text-sm text-slate-500">
+                  Try adjusting your filters or search terms.
+                </p>
+
+                <Link
+                  href="/"
+                  className="mt-5 inline-flex rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+                >
+                  Clear Filters
+                </Link>
+              </div>
+            )}
+          </section>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+    </main>
   );
 }

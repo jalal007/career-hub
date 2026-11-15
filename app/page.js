@@ -33,7 +33,7 @@ function normalizeParam(value) {
 export default function HomePage({ searchParams }) {
   const search = searchParams?.search || "";
   const location = searchParams?.location || "";
-  const sort = searchParams?.sort || "newest";
+  const sort = searchParams?.sort === "oldest" ? "oldest" : "newest";
 
   const selectedCategories = normalizeParam(searchParams?.category);
   const selectedJobTypes = normalizeParam(searchParams?.jobType);
@@ -101,6 +101,23 @@ export default function HomePage({ searchParams }) {
 
             <input type="hidden" name="sort" value={sort} />
 
+            {selectedCategories.map((value) => (
+              <input key={value} type="hidden" name="category" value={value} />
+            ))}
+
+            {selectedJobTypes.map((value) => (
+              <input key={value} type="hidden" name="jobType" value={value} />
+            ))}
+
+            {selectedExperiences.map((value) => (
+              <input
+                key={value}
+                type="hidden"
+                name="experience"
+                value={value}
+              />
+            ))}
+
             <button
               type="submit"
               className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-600 px-7 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-emerald-700"
@@ -120,32 +137,107 @@ export default function HomePage({ searchParams }) {
             sort={sort}
           />
 
-          <section>
-            {sortedJobs.length > 0 ? (
-              <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-2">
-                {sortedJobs.map((job) => (
-                  <JobCard key={job.id} job={job} />
-                ))}
-              </div>
-            ) : (
-              <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
-                <h3 className="text-lg font-bold text-slate-900">
-                  No jobs found
-                </h3>
-
-                <p className="mt-2 text-sm text-slate-500">
-                  Try adjusting your filters or search terms.
-                </p>
-
-                <Link
-                  href="/"
-                  className="mt-5 inline-flex rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+          <div>
+            <div class="my-6 flex flex-wrap items-center justify-between gap-3">
+              <h2 class="text-base font-bold text-slate-800">
+                Showing
+                <strong
+                  class="font-extrabold text-emerald-600"
+                  id="result-count"
                 >
-                  Clear Filters
-                </Link>
+                  156
+                </strong>
+                available jobs
+              </h2>
+              <div class="flex items-center gap-2 text-sm text-slate-500 font-medium">
+                <form
+                  action="/"
+                  method="GET"
+                  className="flex items-center gap-2"
+                >
+                  <input type="hidden" name="search" value={search} />
+                  <input type="hidden" name="location" value={location} />
+
+                  {selectedCategories.map((value) => (
+                    <input
+                      key={value}
+                      type="hidden"
+                      name="category"
+                      value={value}
+                    />
+                  ))}
+
+                  {selectedJobTypes.map((value) => (
+                    <input
+                      key={value}
+                      type="hidden"
+                      name="jobType"
+                      value={value}
+                    />
+                  ))}
+
+                  {selectedExperiences.map((value) => (
+                    <input
+                      key={value}
+                      type="hidden"
+                      name="experience"
+                      value={value}
+                    />
+                  ))}
+
+                  <label
+                    htmlFor="sort-order"
+                    className="text-sm font-medium text-slate-500"
+                  >
+                    Sort By:
+                  </label>
+
+                  <select
+                    id="sort-order"
+                    name="sort"
+                    defaultValue={sort}
+                    className="cursor-pointer rounded-lg border border-slate-200 bg-white py-2 pl-3.5 pr-8 text-sm font-semibold text-emerald-950 shadow-xs outline-none transition hover:border-emerald-300 focus:border-emerald-500"
+                  >
+                    <option value="newest">Newest</option>
+                    <option value="oldest">Oldest</option>
+                  </select>
+
+                  <button
+                    type="submit"
+                    className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
+                  >
+                    Apply
+                  </button>
+                </form>
               </div>
-            )}
-          </section>
+            </div>
+            <section>
+              {sortedJobs.length > 0 ? (
+                <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-2">
+                  {sortedJobs.map((job) => (
+                    <JobCard key={job.id} job={job} />
+                  ))}
+                </div>
+              ) : (
+                <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
+                  <h3 className="text-lg font-bold text-slate-900">
+                    No jobs found
+                  </h3>
+
+                  <p className="mt-2 text-sm text-slate-500">
+                    Try adjusting your filters or search terms.
+                  </p>
+
+                  <Link
+                    href="/"
+                    className="mt-5 inline-flex rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+                  >
+                    Clear Filters
+                  </Link>
+                </div>
+              )}
+            </section>
+          </div>
         </div>
       </div>
     </main>

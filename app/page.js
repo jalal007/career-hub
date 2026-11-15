@@ -36,6 +36,7 @@ export default function HomePage({ searchParams }) {
   const sort = searchParams?.sort === "oldest" ? "oldest" : "newest";
 
   const selectedCategories = normalizeParam(searchParams?.category);
+  const selectedEmploymentTypes = normalizeParam(searchParams?.employmentType);
   const selectedJobTypes = normalizeParam(searchParams?.jobType);
   const selectedExperiences = normalizeParam(searchParams?.experience);
 
@@ -43,6 +44,7 @@ export default function HomePage({ searchParams }) {
     search,
     location,
     category: selectedCategories,
+    employmentType: selectedEmploymentTypes,
     jobType: selectedJobTypes,
     experience: selectedExperiences,
   });
@@ -104,7 +106,14 @@ export default function HomePage({ searchParams }) {
             {selectedCategories.map((value) => (
               <input key={value} type="hidden" name="category" value={value} />
             ))}
-
+            {selectedEmploymentTypes.map((type) => (
+              <input
+                key={type}
+                type="hidden"
+                name="employmentType"
+                value={type}
+              />
+            ))}
             {selectedJobTypes.map((value) => (
               <input key={value} type="hidden" name="jobType" value={value} />
             ))}
@@ -130,6 +139,7 @@ export default function HomePage({ searchParams }) {
         <div className="grid gap-6 lg:grid-cols-[260px_minmax(0,1fr)]">
           <JobFilters
             selectedCategories={selectedCategories}
+            selectedEmploymentTypes={selectedEmploymentTypes}
             selectedJobTypes={selectedJobTypes}
             selectedExperiences={selectedExperiences}
             search={search}

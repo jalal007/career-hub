@@ -8,8 +8,19 @@ const filterGroups = [
   },
   {
     title: "Job Type",
+    name: "employmentType",
+    options: [
+      "Full-Time",
+      "Part-Time",
+      "Contractual",
+      "Freelance",
+      "Internship",
+    ],
+  },
+  {
+    title: "Work Location",
     name: "jobType",
-    options: ["Remote", "Hybrid", "On-site"],
+    options: ["On-site", "Remote", "Hybrid"],
   },
   {
     title: "Experience",
@@ -20,6 +31,7 @@ const filterGroups = [
 
 export default function JobFilters({
   selectedCategories = [],
+  selectedEmploymentTypes = [],
   selectedJobTypes = [],
   selectedExperiences = [],
   search = "",
@@ -28,6 +40,7 @@ export default function JobFilters({
 }) {
   const selectedValues = {
     category: selectedCategories,
+    employmentType: selectedEmploymentTypes,
     jobType: selectedJobTypes,
     experience: selectedExperiences,
   };
@@ -51,38 +64,38 @@ export default function JobFilters({
         <input type="hidden" name="sort" value={sort} />
 
         {filterGroups.map((group) => (
-          <fieldset
+          <section
             key={group.name}
-            className="border-t border-slate-100 py-4 first:border-t-0 first:pt-0"
+            className="border-b border-slate-100 py-4.5 last:border-0"
           >
-            <legend className="mb-3 text-sm font-bold text-slate-800">
+            <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-400">
               {group.title}
-            </legend>
+            </h3>
 
-            <div className="space-y-3">
+            <div className="mt-3.5 grid grid-cols-2 gap-x-3 gap-y-3">
               {group.options.map((option) => (
                 <label
                   key={option}
-                  className="flex cursor-pointer items-center gap-2.5 text-sm text-slate-600"
+                  className="flex cursor-pointer select-none items-center gap-2.5 text-xs font-medium text-slate-600 hover:text-slate-900"
                 >
                   <input
                     type="checkbox"
                     name={group.name}
                     value={option}
                     defaultChecked={selectedValues[group.name].includes(option)}
-                    className="size-4 cursor-pointer rounded border-slate-300 accent-emerald-600"
+                    className="size-4 cursor-pointer rounded accent-emerald-600"
                   />
 
                   <span>{option}</span>
                 </label>
               ))}
             </div>
-          </fieldset>
+          </section>
         ))}
 
         <button
           type="submit"
-          className="mt-2 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
+          className="mt-4 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
         >
           Apply Filters
         </button>

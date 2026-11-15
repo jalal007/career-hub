@@ -31,12 +31,14 @@ function normalizeValues(value) {
 // Filter jobs
 export function filterJobs({
   category = [],
+  employmentType = [],
   jobType = [],
   experience = [],
   search = "",
   location = "",
 } = {}) {
   const selectedCategories = normalizeValues(category);
+  const selectedEmploymentTypes = normalizeValues(employmentType);
   const selectedJobTypes = normalizeValues(jobType);
   const selectedExperiences = normalizeValues(experience);
 
@@ -47,6 +49,10 @@ export function filterJobs({
     const matchesCategory =
       selectedCategories.length === 0 ||
       selectedCategories.includes(job.category);
+
+    const matchesEmploymentType =
+      selectedEmploymentTypes.length === 0 ||
+      selectedEmploymentTypes.includes(job.employmentType);
 
     const matchesJobType =
       selectedJobTypes.length === 0 || selectedJobTypes.includes(job.jobType);
@@ -65,6 +71,7 @@ export function filterJobs({
 
     return (
       matchesCategory &&
+      matchesEmploymentType &&
       matchesJobType &&
       matchesExperience &&
       matchesSearch &&

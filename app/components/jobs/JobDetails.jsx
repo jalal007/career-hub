@@ -154,7 +154,7 @@ export default function JobDetails({ job }) {
 
           <section className="border-b border-slate-100 pb-6">
             <h2 className="mb-3 text-lg font-bold text-slate-900">
-              What you'll do
+              What you&apos;ll do
             </h2>
 
             <DetailList items={job.responsibilities} />
@@ -162,7 +162,7 @@ export default function JobDetails({ job }) {
 
           <section className="border-b border-slate-100 pb-6">
             <h2 className="mb-3 text-lg font-bold text-slate-900">
-              What we're looking for
+              What we&apos;re looking for
             </h2>
 
             <DetailList items={job.requirements} />

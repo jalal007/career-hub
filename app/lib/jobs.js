@@ -42,8 +42,13 @@ export function filterJobs({
   const selectedJobTypes = normalizeValues(jobType);
   const selectedExperiences = normalizeValues(experience);
 
-  const searchTerm = search.trim().toLowerCase();
-  const locationTerm = location.trim().toLowerCase();
+  const searchTerm = String(search || "")
+    .trim()
+    .toLowerCase();
+
+  const locationTerm = String(location || "")
+    .trim()
+    .toLowerCase();
 
   return jobs.filter((job) => {
     const matchesCategory =
@@ -80,19 +85,30 @@ export function filterJobs({
   });
 }
 
-// Sort jobs by published date
+// Sort jobs
 export function sortJobs(jobList, sort = "newest") {
   const sortedJobs = [...jobList];
 
-  if (sort === "oldest") {
-    return sortedJobs.sort(
-      (a, b) => new Date(a.publishedAt) - new Date(b.publishedAt),
-    );
-  }
+  switch (sort) {
+    case "oldest":
+      return sortedJobs.sort(
+        (a, b) => new Date(a.publishedAt) - new Date(b.publishedAt),
+      );
 
-  return sortedJobs.sort(
-    (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt),
-  );
+    case "salary":
+      return sortedJobs.sort(
+        (a, b) => Number(b.salaryMax) - Number(a.salaryMax),
+      );
+
+    case "az":
+      return sortedJobs.sort((a, b) => a.title.localeCompare(b.title));
+
+    case "newest":
+    default:
+      return sortedJobs.sort(
+        (a, b) => new Date(b.publishedAt) - new Date(a.publishedAt),
+      );
+  }
 }
 
 // Get similar jobs from the same category

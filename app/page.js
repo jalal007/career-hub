@@ -1,6 +1,7 @@
 import Link from "next/link";
 import JobCard from "./components/jobs/JobCard";
 import JobFilters from "./components/jobs/JobFilters";
+import SortSelect from "./components/jobs/SortSelect";
 
 import { filterJobs, sortJobs } from "./lib/jobs";
 
@@ -33,7 +34,11 @@ function normalizeParam(value) {
 export default function HomePage({ searchParams }) {
   const search = searchParams?.search || "";
   const location = searchParams?.location || "";
-  const sort = searchParams?.sort === "oldest" ? "oldest" : "newest";
+  const allowedSortOptions = ["newest", "oldest", "salary", "az"];
+
+  const sort = allowedSortOptions.includes(searchParams?.sort)
+    ? searchParams.sort
+    : "newest";
 
   const selectedCategories = normalizeParam(searchParams?.category);
   const selectedEmploymentTypes = normalizeParam(searchParams?.employmentType);
@@ -148,77 +153,26 @@ export default function HomePage({ searchParams }) {
           />
 
           <div>
-            <div class="my-6 flex flex-wrap items-center justify-between gap-3">
-              <h2 class="text-base font-bold text-slate-800">
-                Showing
-                <strong
-                  class="font-extrabold text-emerald-600"
-                  id="result-count"
-                >
-                  156
-                </strong>
+            <div className="my-6 flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-base font-bold text-slate-800">
+                Showing{" "}
+                <strong className="font-extrabold text-emerald-600">
+                  {sortedJobs.length}
+                </strong>{" "}
                 available jobs
               </h2>
-              <div class="flex items-center gap-2 text-sm text-slate-500 font-medium">
-                <form
-                  action="/"
-                  method="GET"
-                  className="flex items-center gap-2"
-                >
-                  <input type="hidden" name="search" value={search} />
-                  <input type="hidden" name="location" value={location} />
+              <div className="flex items-center gap-2 text-sm font-medium text-slate-500">
+                <label htmlFor="sort-order">Sort By:</label>
 
-                  {selectedCategories.map((value) => (
-                    <input
-                      key={value}
-                      type="hidden"
-                      name="category"
-                      value={value}
-                    />
-                  ))}
-
-                  {selectedJobTypes.map((value) => (
-                    <input
-                      key={value}
-                      type="hidden"
-                      name="jobType"
-                      value={value}
-                    />
-                  ))}
-
-                  {selectedExperiences.map((value) => (
-                    <input
-                      key={value}
-                      type="hidden"
-                      name="experience"
-                      value={value}
-                    />
-                  ))}
-
-                  <label
-                    htmlFor="sort-order"
-                    className="text-sm font-medium text-slate-500"
-                  >
-                    Sort By:
-                  </label>
-
-                  <select
-                    id="sort-order"
-                    name="sort"
-                    defaultValue={sort}
-                    className="cursor-pointer rounded-lg border border-slate-200 bg-white py-2 pl-3.5 pr-8 text-sm font-semibold text-emerald-950 shadow-xs outline-none transition hover:border-emerald-300 focus:border-emerald-500"
-                  >
-                    <option value="newest">Newest</option>
-                    <option value="oldest">Oldest</option>
-                  </select>
-
-                  <button
-                    type="submit"
-                    className="rounded-lg bg-emerald-600 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-700"
-                  >
-                    Apply
-                  </button>
-                </form>
+                <SortSelect
+                  sort={sort}
+                  search={search}
+                  location={location}
+                  selectedCategories={selectedCategories}
+                  selectedEmploymentTypes={selectedEmploymentTypes}
+                  selectedJobTypes={selectedJobTypes}
+                  selectedExperiences={selectedExperiences}
+                />
               </div>
             </div>
             <section>
@@ -229,22 +183,41 @@ export default function HomePage({ searchParams }) {
                   ))}
                 </div>
               ) : (
-                <div className="rounded-2xl border border-slate-200 bg-white px-6 py-16 text-center">
-                  <h3 className="text-lg font-bold text-slate-900">
-                    No jobs found
-                  </h3>
-
-                  <p className="mt-2 text-sm text-slate-500">
-                    Try adjusting your filters or search terms.
-                  </p>
-
-                  <Link
-                    href="/"
-                    className="mt-5 inline-flex rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
-                  >
-                    Clear Filters
-                  </Link>
-                </div>
+                <main className="grid min-h-[70vh] place-items-center bg-[#f7f8fc] px-5 py-6">
+                  <div className="w-full max-w-[640px] rounded-3xl border border-slate-100 bg-white px-7 py-7 text-center shadow-sm md:px-14">
+                    <div className="mx-auto mb-5 grid size-16 place-items-center rounded-2xl bg-emerald-50 text-4xl text-emerald-600">
+                      ⌕
+                    </div>
+                    <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-slate-500">
+                      PAGE NOT FOUND
+                    </p>
+                    <div className="text-[100px] font-black leading-none tracking-tight text-emerald-600 md:text-[132px]">
+                      404
+                    </div>
+                    <h1 className="mt-4 text-3xl font-bold tracking-tight text-emerald-950">
+                      Looks like this opportunity got away.
+                    </h1>
+                    <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-slate-500">
+                      The page you're looking for doesn't exist or the job may
+                      have moved. There are plenty of other opportunities to
+                      discover.
+                    </p>
+                    <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                      <a
+                        className="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white no-underline shadow-sm transition hover:bg-emerald-700"
+                        href="/"
+                      >
+                        Explore all jobs ↗
+                      </a>
+                      <a
+                        className="inline-flex items-center rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-emerald-900 hover:bg-slate-50"
+                        href="/"
+                      >
+                        View a sample job
+                      </a>
+                    </div>
+                  </div>
+                </main>
               )}
             </section>
           </div>

@@ -52,6 +52,7 @@ export default function JobFilters({
 
         <Link
           href="/"
+          scroll={false}
           className="text-xs font-semibold text-emerald-600 hover:text-emerald-700"
         >
           Clear all

@@ -4,7 +4,6 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur">
       <div className="mx-auto flex min-h-20 max-w-[1320px] items-center justify-between gap-5 px-5 lg:px-10">
-        {/* Logo */}
         <Link
           href="/"
           className="flex items-center gap-2 text-[23px] font-extrabold tracking-tight text-emerald-950 no-underline"
@@ -18,7 +17,6 @@ export default function Header() {
           </span>
         </Link>
 
-        {/* Navigation */}
         <nav
           aria-label="Main navigation"
           className="hidden items-center gap-1.5 rounded-full bg-slate-100/80 p-1 md:flex"
@@ -38,7 +36,6 @@ export default function Header() {
           </Link>
         </nav>
 
-        {/* CTA */}
         <div className="flex items-center gap-3">
           <Link
             href="/#jobs"

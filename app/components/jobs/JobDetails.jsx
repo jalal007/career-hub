@@ -57,7 +57,6 @@ export default function JobDetails({ job }) {
 
   return (
     <div className="mx-auto max-w-[1320px]">
-      {/* Breadcrumb */}
       <div className="mb-6 flex items-center gap-2 text-sm text-slate-500">
         <Link
           href="/"
@@ -69,7 +68,6 @@ export default function JobDetails({ job }) {
         <span className="font-semibold text-slate-800">Job Details</span>
       </div>
 
-      {/* Job Header */}
       <section className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs md:flex-row">
         <div className="flex items-start gap-5">
           <div className="grid size-20 shrink-0 place-items-center rounded-2xl border border-slate-100 bg-white p-3.5 shadow-xs">
@@ -138,9 +136,7 @@ export default function JobDetails({ job }) {
         </div>
       </section>
 
-      {/* Details and Overview */}
       <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        {/* Left: Job Description */}
         <article className="space-y-6 rounded-2xl border border-slate-200/80 bg-white p-7 shadow-xs">
           <section className="border-b border-slate-100 pb-6">
             <h2 className="mb-3 text-lg font-bold text-slate-900">
@@ -177,7 +173,6 @@ export default function JobDetails({ job }) {
           </section>
         </article>
 
-        {/* Right: Job Overview */}
         <aside className="self-start rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:sticky lg:top-24">
           <div className="border-b border-slate-100 pb-4">
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-600">
@@ -216,7 +211,6 @@ export default function JobDetails({ job }) {
             />
           </div>
 
-          {/* Action Buttons */}
           <div className="mt-6 space-y-2.5 border-t border-slate-100 pt-5">
             <button
               type="button"
@@ -233,7 +227,6 @@ export default function JobDetails({ job }) {
             </Link>
           </div>
 
-          {/* Disclaimer */}
           {job.disclaimer && (
             <div className="mt-5 border-t border-slate-100 pt-4">
               <p className="text-xs leading-5 text-slate-400">

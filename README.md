@@ -6,7 +6,7 @@ CareerHub is a modern, responsive job listing platform built with Next.js, React
 
 ---
 
-## 🚀 Project Badges
+## Project Badges
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-black?logo=next.js)
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
@@ -16,7 +16,7 @@ CareerHub is a modern, responsive job listing platform built with Next.js, React
 
 ---
 
-## 📌 Table of Contents
+## Table of Contents
 
 - [About the Project](#-about-the-project)
 - [Key Features](#-key-features)
@@ -40,7 +40,7 @@ The platform allows job seekers to explore available opportunities, search for r
 
 The main objective is to create a modern job discovery experience with a clean interface, responsive layouts, and efficient server-side data processing.
 
-### 🎯 Project Goals
+### Project Goals
 
 - Provide an intuitive job discovery experience.
 - Make job searching faster and more efficient.

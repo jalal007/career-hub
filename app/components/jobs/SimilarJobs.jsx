@@ -1,3 +1,4 @@
+import Link from "next/link";
 import JobCard from "./JobCard";
 import { getSimilarJobs } from "../../lib/jobs";
 
@@ -10,18 +11,14 @@ export default function SimilarJobs({ currentJob }) {
 
   return (
     <section className="mt-10">
-      <div className="my-6 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-xl font-bold text-slate-900">Similar Jobs</h2>
-
-          <p className="mt-1 text-sm text-slate-500">
-            Explore more opportunities in {currentJob.category}.
-          </p>
-        </div>
-
-        <span className="text-sm font-medium text-slate-500">
-          {similarJobs.length} jobs
-        </span>
+      <div class="my-6 flex flex-wrap items-center justify-between gap-3">
+        <h2 class="text-xl font-bold text-slate-900">Most Recent Jobs</h2>
+        <Link
+          class="text-sm font-semibold text-emerald-600 hover:text-emerald-700"
+          href="/"
+        >
+          See all jobs →
+        </Link>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">

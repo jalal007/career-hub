@@ -1,11 +1,8 @@
+"use client";
+
 import Link from "next/link";
 
 const filterGroups = [
-  {
-    title: "Category",
-    name: "category",
-    options: ["Engineering", "Design", "Marketing", "Data", "Business"],
-  },
   {
     title: "Job Type",
     name: "employmentType",
@@ -27,6 +24,18 @@ const filterGroups = [
     name: "experience",
     options: ["Entry Level", "Mid Level", "Senior"],
   },
+  {
+    title: "Category",
+    name: "category",
+    options: [
+      "Engineering",
+      "Design",
+      "Marketing",
+      "Data",
+      "Business",
+      "Content",
+    ],
+  },
 ];
 
 export default function JobFilters({
@@ -47,15 +56,16 @@ export default function JobFilters({
 
   return (
     <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-5 flex items-center justify-between">
-        <h2 className="text-base font-bold text-slate-900">Filters</h2>
+      <div className="flex items-center justify-between border-b border-slate-100 pb-4">
+        <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-900">
+          Filters
+        </h2>
 
         <Link
           href="/"
-          scroll={false}
           className="text-xs font-semibold text-emerald-600 hover:text-emerald-700"
         >
-          Clear all
+          Reset All
         </Link>
       </div>
 
@@ -83,7 +93,10 @@ export default function JobFilters({
                     type="checkbox"
                     name={group.name}
                     value={option}
-                    defaultChecked={selectedValues[group.name].includes(option)}
+                    checked={selectedValues[group.name].includes(option)}
+                    onChange={(event) =>
+                      event.currentTarget.form.requestSubmit()
+                    }
                     className="size-4 cursor-pointer rounded accent-emerald-600"
                   />
 
@@ -93,13 +106,6 @@ export default function JobFilters({
             </div>
           </section>
         ))}
-
-        <button
-          type="submit"
-          className="mt-4 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-700"
-        >
-          Apply Filters
-        </button>
       </form>
     </aside>
   );

@@ -45,9 +45,36 @@ export default function JobCard({ job }) {
           <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-slate-500">
             <span className="font-semibold text-slate-700">{job.company}</span>
             <span className="text-slate-300">·</span>
-            <span>{job.applicants} Applicants</span>
+            <span class="inline-flex items-center gap-1 font-medium text-emerald-700">
+              <svg
+                class="size-3 text-emerald-600"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+              </svg>
+              {job.applicants} Applicants
+            </span>
           </div>
         </div>
+        <span
+          class="shrink-0 text-slate-300 transition-colors group-hover:text-emerald-600"
+          title="Save job"
+        >
+          <svg
+            class="size-4.5"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              d="M17.593 3.322c1.1.128 1.907 1.077 1.907 2.185V21L12 17.25 4.5 21V5.507c0-1.108.806-2.057 1.907-2.185a48.507 48.507 0 0 1 11.186 0Z"
+            />
+          </svg>
+        </span>
       </div>
 
       <div className="mt-3.5 flex flex-wrap gap-1.5">
@@ -84,8 +111,18 @@ export default function JobCard({ job }) {
           </span>
         </div>
 
-        <span className="shrink-0 text-xs font-medium text-slate-400">
-          {formatDate(job.publishedAt)}
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400">
+          <svg
+            class="size-3.5 shrink-0 text-slate-400"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+          >
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>{formatDate(job.publishedAt)}</span>
         </span>
       </div>
     </Link>

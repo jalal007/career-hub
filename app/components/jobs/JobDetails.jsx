@@ -1,4 +1,15 @@
 import Link from "next/link";
+import {
+  Briefcase,
+  MapPin,
+  Clock,
+  Star,
+  Calendar,
+  DollarSign,
+  Users,
+  Globe,
+  Layers,
+} from "lucide-react";
 
 function formatSalary(job) {
   const formatter = new Intl.NumberFormat("en-US", {
@@ -35,11 +46,25 @@ function DetailList({ items }) {
   );
 }
 
+const overviewIcons = {
+  "Date Posted": Calendar,
+  "Job Nature": Briefcase,
+  "Work Mode": Globe,
+  Location: MapPin,
+  Experience: Star,
+  Category: Layers,
+  "Offered Salary": DollarSign,
+  "Total Applicants": Users,
+};
+
 function OverviewItem({ label, value }) {
   return (
     <div className="flex items-center gap-3.5">
       <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-emerald-100 bg-emerald-50 text-emerald-600">
-        <span className="text-sm font-bold">{label.charAt(0)}</span>
+        {(() => {
+          const Icon = overviewIcons[label] || Briefcase;
+          return <Icon size={19} strokeWidth={1.8} />;
+        })()}
       </div>
 
       <div className="min-w-0 flex-1">

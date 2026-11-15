@@ -231,6 +231,15 @@ Review the job description, responsibilities, requirements, salary, benefits, an
 
 Discover related opportunities from the similar jobs section on the job details page.
 
+### Screenshot
+
+![Home page](./screenshots/home-page.png)
+![Job Details page](./screenshots/job-details.png)
+
+### Live Demo
+
+🔗 **Live Demo:** https://careerhub-jalal007.netlify.app/
+
 ---
 
 ## API Documentation
@@ -391,4 +400,3 @@ Senior Software Engineer (Frontend)
 ---
 
 ⭐ If you find CareerHub useful, consider giving this repository a star!
-k

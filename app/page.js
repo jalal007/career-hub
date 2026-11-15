@@ -198,9 +198,9 @@ export default function HomePage({ searchParams }) {
                       Looks like this opportunity got away.
                     </h1>
                     <p className="mx-auto mt-4 max-w-lg text-sm leading-7 text-slate-500">
-                      The page you're looking for doesn't exist or the job may
-                      have moved. There are plenty of other opportunities to
-                      discover.
+                      The page you&apos;re looking for doesn&apos;t exist or the
+                      job may have moved. There are plenty of other
+                      opportunities to discover.
                     </p>
                     <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
                       <a

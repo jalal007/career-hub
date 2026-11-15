@@ -1,11 +1,9 @@
 import jobs from "@/data/jobs.json";
 
-// Get all jobs
 export function getAllJobs() {
   return jobs;
 }
 
-// Generate URL-friendly slug from job title and ID
 export function generateJobSlug(job) {
   const titleSlug = job.title
     .toLowerCase()
@@ -16,19 +14,16 @@ export function generateJobSlug(job) {
   return `${titleSlug}-${job.id}`;
 }
 
-// Find a job using its unique slug
 export function getJobBySlug(slug) {
   return jobs.find((job) => generateJobSlug(job) === slug);
 }
 
-// Normalize query parameter values into arrays
 function normalizeValues(value) {
   if (!value) return [];
 
   return Array.isArray(value) ? value : [value];
 }
 
-// Filter jobs
 export function filterJobs({
   category = [],
   employmentType = [],
@@ -85,7 +80,6 @@ export function filterJobs({
   });
 }
 
-// Sort jobs
 export function sortJobs(jobList, sort = "newest") {
   const sortedJobs = [...jobList];
 
@@ -111,7 +105,6 @@ export function sortJobs(jobList, sort = "newest") {
   }
 }
 
-// Get similar jobs from the same category
 export function getSimilarJobs(currentJob, limit = 3) {
   if (!currentJob) return [];
 

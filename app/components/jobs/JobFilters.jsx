@@ -55,7 +55,7 @@ export default function JobFilters({
   };
 
   return (
-    <aside className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+    <aside className="self-start lg:sticky lg:top-24 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs max-h-[calc(100vh-7rem)] overflow-y-auto">
       <div className="flex items-center justify-between border-b border-slate-100 pb-4">
         <h2 className="text-xs font-bold uppercase tracking-[0.12em] text-slate-900">
           Filters

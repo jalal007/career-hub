@@ -2,8 +2,6 @@
 
 > Discover opportunities. Explore careers. Find your next professional destination.
 
-CareerHub is a modern, responsive job listing platform built with Next.js, React, and Tailwind CSS. It provides an intuitive experience for discovering job opportunities through advanced search, filtering, sorting, and detailed job information.
-
 ---
 
 ## Project Badges
@@ -38,16 +36,12 @@ CareerHub is a modern, responsive job listing platform built with Next.js, React
 
 The platform allows job seekers to explore available opportunities, search for relevant positions, apply multiple filters, sort job listings, and view comprehensive job descriptions.
 
-The main objective is to create a modern job discovery experience with a clean interface, responsive layouts, and efficient server-side data processing.
-
 ### Project Goals
 
 - Provide an intuitive job discovery experience.
 - Make job searching faster and more efficient.
 - Help users find relevant opportunities through advanced filtering.
 - Present comprehensive job and company information.
-- Deliver a responsive experience across different devices.
-- Demonstrate modern Next.js App Router development practices.
 
 ---
 
@@ -82,16 +76,7 @@ The main objective is to create a modern job discovery experience with a clean i
 - Responsibilities and requirements.
 - Salary information.
 - Company information.
-- Employee benefits.
 - Similar job recommendations.
-
-### Performance & User Experience
-
-- Next.js App Router.
-- Server-side data processing.
-- Responsive and mobile-friendly interface.
-- Reusable React components.
-- Empty state for unmatched search results.
 
 ---
 
@@ -121,7 +106,7 @@ Follow the instructions below to install and run CareerHub on your local machine
 Make sure you have the following tools installed:
 
 - Node.js (LTS version recommended)
-- npm (Node Package Manager)
+- npm
 - Git
 - A code editor such as Visual Studio Code
 
@@ -155,9 +140,7 @@ npm install
 
 ### Environment Variables
 
-CareerHub currently uses a local JSON dataset and does not require external API credentials.
-
-No `.env` file is required for the current implementation.
+CareerHub currently uses a local JSON dataset and does not require external API credentials. No `.env` file is required for the current implementation.
 
 ### Running the App
 
@@ -252,34 +235,9 @@ CareerHub currently uses a local JSON dataset instead of an external REST API.
 data/jobs.json
 ```
 
-### Job Data Structure
-
-Each job record contains information such as:
-
-| Field            | Description               |
-| ---------------- | ------------------------- |
-| id               | Unique job identifier     |
-| title            | Job title                 |
-| company          | Company name              |
-| logo             | Company logo              |
-| category         | Job category              |
-| employmentType   | Employment type           |
-| jobType          | Job type                  |
-| location         | Job location              |
-| salary           | Salary information        |
-| experienceLevel  | Required experience level |
-| publishedDate    | Job publication date      |
-| applicants       | Number of applicants      |
-| description      | Job description           |
-| responsibilities | Job responsibilities      |
-| requirements     | Job requirements          |
-| benefits         | Job benefits              |
-
 ---
 
 ## Project Structure
-
-The following is an example of the application's organization. Adjust it to match the actual project files.
 
 ```text
 careerhub/

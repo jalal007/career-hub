@@ -1,4 +1,4 @@
-# 💼 CareerHub – Modern Job Listing Platform
+# CareerHub – Modern Job Listing Platform
 
 > Discover opportunities. Explore careers. Find your next professional destination.
 
@@ -12,7 +12,6 @@ CareerHub is a modern, responsive job listing platform built with Next.js, React
 ![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
 ![JavaScript](https://img.shields.io/badge/JavaScript-ES6%2B-yellow?logo=javascript)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-Utility--First-06B6D4?logo=tailwindcss&logoColor=white)
-![Status](https://img.shields.io/badge/Status-In_Development-orange)
 ![License](https://img.shields.io/badge/License-Not_Yet_Specified-lightgrey)
 
 ---
@@ -33,7 +32,7 @@ CareerHub is a modern, responsive job listing platform built with Next.js, React
 
 ---
 
-## 📖 About the Project
+## About the Project
 
 **CareerHub** is a frontend-focused job listing application designed to make job discovery simple, efficient, and user-friendly.
 
@@ -52,16 +51,16 @@ The main objective is to create a modern job discovery experience with a clean i
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 🔍 Job Discovery
+### Job Discovery
 
 - Browse available job opportunities.
 - View job titles, company names, locations, and salary information.
 - Explore job categories and employment types.
 - View job publication dates and applicant information.
 
-### 🎛️ Search & Filtering
+### Search & Filtering
 
 - Search jobs using keywords.
 - Filter jobs by job type.
@@ -69,16 +68,14 @@ The main objective is to create a modern job discovery experience with a clean i
 - Filter by location.
 - Filter by job category.
 - Filter by experience level.
-- Filter by salary range.
 - Combine multiple filters.
-- Maintain search and filter states through URL query parameters.
 
-### ↕️ Sorting
+### Sorting
 
 - Sort jobs using available sorting options.
 - Update results based on selected sorting criteria.
 
-### 📄 Job Details
+### Job Details
 
 - Dynamic job detail pages.
 - Detailed job descriptions.
@@ -88,18 +85,17 @@ The main objective is to create a modern job discovery experience with a clean i
 - Employee benefits.
 - Similar job recommendations.
 
-### ⚡ Performance & User Experience
+### Performance & User Experience
 
 - Next.js App Router.
 - Server-side data processing.
 - Responsive and mobile-friendly interface.
 - Reusable React components.
 - Empty state for unmatched search results.
-- Custom not-found handling for invalid job details.
 
 ---
 
-## 🛠️ Built With
+## Built With
 
 The following technologies are used to develop CareerHub.
 
@@ -116,7 +112,7 @@ The following technologies are used to develop CareerHub.
 
 ---
 
-## ⚙️ Getting Started
+## Getting Started
 
 Follow the instructions below to install and run CareerHub on your local machine.
 
@@ -163,16 +159,6 @@ CareerHub currently uses a local JSON dataset and does not require external API 
 
 No `.env` file is required for the current implementation.
 
-If environment variables are introduced in future versions, create a `.env.local` file in the project root.
-
-Example:
-
-```env
-# Add environment variables here when required
-```
-
-Never commit sensitive environment variables or credentials to GitHub.
-
 ### Running the App
 
 **Start the development server:**
@@ -207,7 +193,7 @@ npm run lint
 
 ---
 
-## 💻 Usage
+## Usage
 
 Once the development server is running, you can explore CareerHub.
 
@@ -228,7 +214,6 @@ Use the filtering section to narrow down job results based on:
 - Location
 - Category
 - Experience Level
-- Salary Range
 
 You can combine multiple filters to find more relevant opportunities.
 
@@ -248,7 +233,7 @@ Discover related opportunities from the similar jobs section on the job details 
 
 ---
 
-## 🔌 API Documentation
+## API Documentation
 
 CareerHub currently uses a local JSON dataset instead of an external REST API.
 
@@ -257,8 +242,6 @@ CareerHub currently uses a local JSON dataset instead of an external REST API.
 ```text
 data/jobs.json
 ```
-
-Job information is processed using local data-handling functions.
 
 ### Job Data Structure
 
@@ -283,23 +266,9 @@ Each job record contains information such as:
 | requirements     | Job requirements          |
 | benefits         | Job benefits              |
 
-### Dynamic Job Details Route
-
-Individual job details are accessible through a dynamic route.
-
-Example:
-
-```text
-/jobs/frontend-developer-123
-```
-
-The route identifies the job using its slug and unique ID.
-
-> Note: No external API endpoints are currently implemented.
-
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 The following is an example of the application's organization. Adjust it to match the actual project files.
 
@@ -338,7 +307,7 @@ careerhub/
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions, suggestions, and improvements are welcome!
 
@@ -392,7 +361,7 @@ Open a Pull Request against the main branch of the original repository and descr
 
 ---
 
-## 📄 License
+## License
 
 No license has been specified for this project yet.
 
@@ -400,7 +369,7 @@ A license should be selected and added to the repository before granting others 
 
 ---
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 Special thanks to the developers and communities behind the technologies used in this project.
 
@@ -408,11 +377,10 @@ Special thanks to the developers and communities behind the technologies used in
 - [React Documentation](https://react.dev/learn)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 - [MDN Web Docs](https://developer.mozilla.org/)
-- [Shields.io](https://shields.io/) for project badges
 
 ---
 
-## 👨‍💻 Author
+## Author
 
 **Jalal Ahamad**
 
@@ -423,5 +391,3 @@ Senior Software Engineer (Frontend)
 ---
 
 ⭐ If you find CareerHub useful, consider giving this repository a star!
-
-**Built with ❤️ using Next.js and React.**
